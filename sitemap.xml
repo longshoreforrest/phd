@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://longshoreforrest.github.io/phd/</loc></url>
+  <url><loc>https://longshoreforrest.github.io/phd/reader/</loc></url>
+  <url><loc>https://longshoreforrest.github.io/phd/slides/</loc></url>
 </urlset>
