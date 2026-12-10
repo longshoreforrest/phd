@@ -29,8 +29,17 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-header.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header.top{border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif;color:var(--muted)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--ink)}
+.brand img{height:68px;width:auto;display:block;mix-blend-mode:multiply}
+.brand .unit{display:flex;flex-direction:column;gap:2px;padding-left:18px;border-left:1px solid var(--rule);line-height:1.3}
+.brand .unit b{font-size:16px;font-weight:600}
+.brand .unit span{font-size:14px;color:var(--muted)}
+.series{font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:right;line-height:1.5}
+.series b{display:block;font-weight:600;color:var(--ink)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .brand img{filter:invert(1);mix-blend-mode:screen} }
+:root[data-theme="dark"] .brand img{filter:invert(1);mix-blend-mode:screen}
 .hero{padding:64px 0 40px;text-align:center}
 .kicker{font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
 h1{font-weight:500;font-size:clamp(30px,5.4vw,46px);line-height:1.15;margin:0 0 14px}
@@ -55,15 +64,21 @@ ul.links li{padding:10px 0;border-bottom:1px dotted var(--rule)}
 ul.links li:last-child{border-bottom:0}
 ul.links .note{display:block;color:var(--muted);font-size:16px}
 footer{margin:56px 0 0;border-top:1px solid var(--rule);padding:22px 0 40px;font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--muted);text-align:center}
-@media (max-width:560px){ body{font-size:18px} .hero{padding:44px 0 28px} dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:8px} }
+@media (max-width:560px){ .brand img{height:54px} .brand{gap:14px} .brand .unit{padding-left:14px} .series{text-align:left} body{font-size:18px} .hero{padding:44px 0 28px} dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:8px} }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span>Aalto University · School of Science</span><span>Doctoral thesis 2026</span></div></header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://www.aalto.fi/en/department-of-computer-science" aria-label="Aalto University, School of Science, Department of Computer Science">
+    <img src="aalto-logo.png" width="640" height="529" alt="Aalto University">
+    <span class="unit"><b>Department of Computer Science</b><span>School of Science</span></span>
+  </a>
+  <span class="series">Aalto University publication series<b>Doctoral Theses 283/2026</b></span>
+</div></header>
 
 <main class="wrap">
   <section class="hero">
-    <p class="kicker">Doctoral Dissertation</p>
+    <p class="kicker">Doctoral Dissertation · Aalto University</p>
     <h1>Emergence of Intelligent Software Agents</h1>
     <p class="subtitle">From Semantic Reasoning via Real-World Datasets towards General Artificial Intelligence</p>
     <p class="author">Tapio Pitkäranta</p>
@@ -119,6 +134,6 @@ footer{margin:56px 0 0;border-top:1px solid var(--rule);padding:22px 0 40px;font
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Tapio Pitkäranta · Aalto University School of Science, Department of Computer Science</div></footer>
+<footer><div class="wrap">© 2026 Tapio Pitkäranta · Aalto University School of Science, Department of Computer Science<br>This page is maintained by the author. Official information about the dissertation is on <a href="https://www.aalto.fi/en/events/public-defence-software-systems-msc-tapio-pitkaranta">aalto.fi</a>.</div></footer>
 </body>
 </html>
