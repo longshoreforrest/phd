@@ -213,7 +213,7 @@ footer{font:13px/1.5 system-ui,sans-serif;color:var(--muted);border-top:1px soli
   if(L.indexOf(s)<0){var n=(navigator.language||'').slice(0,2);if(n==='nb'||n==='nn')n='no';s=L.indexOf(n)>=0?n:'en'}
 
   // Kysymyslomake: lähettää agenttialustalle (Telegram: PhD · Press · Kysymykset). Osoite asetetaan julkaisussa.
-  var FORM_ENDPOINT='';
+  var FORM_ENDPOINT='https://agents.longshore.fi/phd/press/kysymys';
   var f=document.getElementById('qform');
   if(f){f.addEventListener('submit',function(e){
     e.preventDefault();var l=root.getAttribute('data-lang')||'fi';
