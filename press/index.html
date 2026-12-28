@@ -9,8 +9,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#141312;--fg:#ece8e0;--muted:#a39d92;--line:#33302b;--card:#1d1b19;--acc:#e08a96;--draft:#3d2e1c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
-html:not([data-lang="fi"]) .fi,html:not([data-lang="sv"]) .sv,html:not([data-lang="no"]) .no,html:not([data-lang="et"]) .et,html[data-lang="fi"] .en{display:none!important}
-html[data-lang="sv"] .en:not(.svfb),html[data-lang="no"] .en:not(.svfb),html[data-lang="et"] .en:not(.svfb){display:none!important}
+html:not([data-lang="fi"]) .fi,html:not([data-lang="sv"]) .sv,html:not([data-lang="no"]) .no,html:not([data-lang="da"]) .da,html:not([data-lang="et"]) .et,html[data-lang="fi"] .en{display:none!important}
+html[data-lang="sv"] .en:not(.svfb),html[data-lang="no"] .en:not(.svfb),html[data-lang="da"] .en:not(.svfb),html[data-lang="et"] .en:not(.svfb){display:none!important}
 header{max-width:760px;margin:0 auto;padding:28px 18px 8px}
 .crumb{font:13px/1.4 system-ui,sans-serif;color:var(--muted)}
 .crumb a{color:var(--acc)}
@@ -64,7 +64,7 @@ footer{font:13px/1.5 system-ui,sans-serif;color:var(--muted);border-top:1px soli
 <a href="#yhteys"><span class="fi">Yhteystiedot</span><span class="en svfb">Contact</span></a>
 <a href="#qa"><span class="fi">Kysymykset ja vastaukset</span><span class="en svfb">Q&amp;A</span></a>
 <a href="#kysy"><span class="fi">Kysy lisää</span><span class="en svfb">Ask more</span></a>
-<div class="langs" role="group" aria-label="Kieli / Language"><button type="button" data-l="fi" aria-pressed="true">FI</button><button type="button" data-l="sv" aria-pressed="false">SV</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="no" aria-pressed="false">NO</button><button type="button" data-l="et" aria-pressed="false">ET</button></div>
+<div class="langs" role="group" aria-label="Kieli / Language"><button type="button" data-l="fi" aria-pressed="true">FI</button><button type="button" data-l="sv" aria-pressed="false">SV</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="no" aria-pressed="false">NO</button><button type="button" data-l="da" aria-pressed="false">DA</button><button type="button" data-l="et" aria-pressed="false">ET</button></div>
 </div></nav>
 <main>
 
@@ -72,7 +72,7 @@ footer{font:13px/1.5 system-ui,sans-serif;color:var(--muted);border-top:1px soli
 <h2 class="fi">Lehdistötiedote</h2>
 <h2 class="en">Press release</h2>
 <h2 class="sv">Pressmeddelande</h2>
-<h2 class="no">Pressemelding</h2>
+<h2 class="no">Pressemelding</h2><h2 class="da">Pressemeddelelse</h2>
 <h2 class="et">Pressiteade</h2>
 
 <div class="pr fi" lang="fi">
@@ -151,6 +151,26 @@ Curriculum vitae: <a href="https://longshoreforrest.github.io/cv">https://longsh
 Doktoravhandling: <a href="https://longshoreforrest.github.io/phd/">https://longshoreforrest.github.io/phd/</a><br>
 Merittliste: <a href="https://longshoreforrest.github.io/cv">https://longshoreforrest.github.io/cv</a></p>
 </div>
+<div class="pr da" lang="da">
+<div class="kicker">Pressemeddelelse · til fri offentliggørelse 22.12.2026</div>
+<h3>Nybagt doktor Pitkäranta tøjler fremvoksende AI-agenter i sin afhandling – er verdens største doktorhat på vej?</h3>
+<p class="lead">Kunstig intelligens må gerne handle, men det er mennesket, der skriver den lov, den skal følge, og som står til ansvar for den. Sådan kan organisationer tage kunstig intelligens i brug i stor skala, uden at ansvaret forsvinder.</p>
+<figure><img src="tapio-pitkaranta.jpg" alt="Tapio Pitkäranta" width="1000" height="810"><figcaption>Tapio Pitkäranta</figcaption></figure>
+<p>Hvem afgør, om kunden får et lån, når det er kunstig intelligens, der betjener kunderne i banken? Og hvilken afregning får en leverandør af sundhedsydelser? Tapio Pitkärantas svar er kort: Den kunstige intelligens betjener, loven afgør, og mennesket står til ansvar.</p>
+<p>Pitkäranta skelner mellem to ting, som normalt bliver slået sammen. AI-agenten handler: Den betjener kunden og ordner sagen. Beslutningsmodellen afgør, og den binder agenten som en lov. Agenten kan foreslå en ændring af loven, men kun et menneske kan ændre den. Navngivne personer står til ansvar for det.</p>
+<p class="quote">»Aktøren får et mandat og skal holde sig inden for det. Værktøjet får ingenting, det bliver brugt, og brugeren står til ansvar,« skriver Pitkäranta.</p>
+<p>Pitkäranta forsvarede sin doktorafhandling ved Aalto-universitetet den 9. december. Før det havde han arbejdet i over 20 år med kunstig intelligens i softwarebranchen.</p>
+<p>Som en del af afhandlingen blev der afprøvet en hybridorganisation, hvor softwareagenter og eksperter sammen vedligeholder en enorm beslutningsmodel for sundhedsvæsenet. Modellen har omkring 40 millioner beslutningspunkter. Ifølge Pitkäranta er den en af verdens største beslutningsmodeller, som mennesker har kurateret i hånden.</p>
+<p>Også til banksektoren blev der bygget en hybridorganisation i et testmiljø, hvor AI-agenter og AI-beslutningsmodeller arbejder sammen med mennesker. Her blev det vist, hvordan beslutningsprocesserne omkring modellerne håndteres, og hvordan selv komplicerede etiske konflikter løses: De sendes til en navngiven person, som står til ansvar for dem.</p>
+<p><strong>Hvorfor kom AI-agenterne først nu?</strong> De er vokset frem gennem 25 år. Idéen fandtes allerede i begyndelsen af 2000'erne, men modellerne, regnekraften, netforbindelserne og de fælles data rakte endnu ikke. Først da alt dette blev kombineret, blev agenterne nyttige.</p>
+<p><strong>Hvilken rolle er der tilbage til mennesket?</strong> At beholde ledelsen: at beslutte, godkende og bære ansvaret. Maskinen har ingen egen magt, kun en fuldmagt, og det skal være muligt at finde den, der gav fuldmagten.</p>
+<p>Denne kæde af fuldmagter følger Pitkäranta i sine nye essays, fra stemmeboksen og helt frem til maskinen. En præcis fremstilling er på vej som forskningsartikel.</p>
+<p>Og hatten? En hue i størrelse 64 kunne ikke længere komme ned over Pitkärantas hoved, så doktorhatten bliver sandsynligvis mindst størrelse 65. Den kan være verdens største doktorhat.</p>
+<p class="info">Yderligere oplysninger: Tapio Pitkäranta, <a href="mailto:tapio.pitkaranta@longshore.fi">tapio.pitkaranta@longshore.fi</a><br>
+Doktorafhandling: <a href="https://longshoreforrest.github.io/phd/">https://longshoreforrest.github.io/phd/</a><br>
+CV: <a href="https://longshoreforrest.github.io/cv">https://longshoreforrest.github.io/cv</a></p>
+</div>
+
 <div class="pr et" lang="et">
 <div class="kicker">Pressiteade · avaldamiseks vaba 22.12.2026</div>
 <h3>Värske doktor Pitkäranta ohjeldab doktoritöös esilekerkinud tehisintellekti agente – kas tulemas on maailma suurim doktorikübar?</h3>
@@ -178,9 +198,9 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
 <ul class="links">
 <li><a href="../"><span class="fi">Väitöskirja ja kalvot (PhD-sivu)</span><span class="en svfb">Thesis and slides (PhD page)</span></a></li>
 <li><a href="https://longshoreforrest.github.io/myself">Myself</a> · <a href="https://longshoreforrest.github.io/cv">CV</a></li>
-<li><span class="fi">Sähköposti</span><span class="en svfb">Email</span>: <a href="mailto:tapio.pitkaranta@longshore.fi">tapio.pitkaranta@longshore.fi</a> · <span class="fi">Puhelin</span><span class="en svfb">Phone</span>: <a href="tel:+358505408550">+358 50 540 8550</a><br><span class="fi note">Tekstiviestinkin voi lähettää, mutta suosittelen sähköpostia tai sivun lomaketta: niillä saat vastauksen varmimmin ja yleensä nopeimmin.</span><span class="sv note">Du kan också skicka sms, men e-post eller formuläret på sidan rekommenderas: då får du svar säkrast och oftast snabbast.</span><span class="en note">You can also send a text message, but email or the form on this page is best: that is the most reliable and usually the fastest way to get an answer.</span><span class="no note">Du kan også sende SMS, men e-post eller skjemaet på siden anbefales: da får du svar sikrest og som regel raskest.</span><span class="et note">Võid saata ka SMS-i, kuid soovitan e-posti või lehe vormi: nii saad vastuse kõige kindlamalt ja tavaliselt kõige kiiremini.</span></li>
-<li><span class="fi">Kuva medialle</span><span class="sv">Bild för media</span><span class="en">Photo for media</span><span class="no">Bilde for media</span><span class="et">Foto meediale</span>: <a href="https://longshoreforrest.github.io/myself/photo.jpg" download="Tapio-Pitkaranta.jpg"><span class="fi">Lataa kuva</span><span class="sv">Ladda ner bilden</span><span class="en">Download photo</span><span class="no">Last ned bildet</span><span class="et">Laadi foto alla</span></a></li>
-<li><a href="https://longshoreforrest.github.io/essays/"><span class="fi">Filosofinen tausta: esseet</span><span class="sv">Filosofisk bakgrund: essäer</span><span class="en">Philosophical background: essays</span><span class="no">Filosofisk bakgrunn: essayer</span><span class="et">Filosoofiline taust: esseed</span></a></li>
+<li><span class="fi">Sähköposti</span><span class="en svfb">Email</span>: <a href="mailto:tapio.pitkaranta@longshore.fi">tapio.pitkaranta@longshore.fi</a> · <span class="fi">Puhelin</span><span class="en svfb">Phone</span>: <a href="tel:+358505408550">+358 50 540 8550</a><br><span class="fi note">Tekstiviestinkin voi lähettää, mutta suosittelen sähköpostia tai sivun lomaketta: niillä saat vastauksen varmimmin ja yleensä nopeimmin.</span><span class="sv note">Du kan också skicka sms, men e-post eller formuläret på sidan rekommenderas: då får du svar säkrast och oftast snabbast.</span><span class="en note">You can also send a text message, but email or the form on this page is best: that is the most reliable and usually the fastest way to get an answer.</span><span class="no note">Du kan også sende SMS, men e-post eller skjemaet på siden anbefales: da får du svar sikrest og som regel raskest.</span><span class="da note">Du kan også sende en sms, men e-mail eller formularen på siden anbefales: så får du svar sikrest og som regel hurtigst.</span><span class="et note">Võid saata ka SMS-i, kuid soovitan e-posti või lehe vormi: nii saad vastuse kõige kindlamalt ja tavaliselt kõige kiiremini.</span></li>
+<li><span class="fi">Kuva medialle</span><span class="sv">Bild för media</span><span class="en">Photo for media</span><span class="no">Bilde for media</span><span class="da">Billede til medierne</span><span class="et">Foto meediale</span>: <a href="https://longshoreforrest.github.io/myself/photo.jpg" download="Tapio-Pitkaranta.jpg"><span class="fi">Lataa kuva</span><span class="sv">Ladda ner bilden</span><span class="en">Download photo</span><span class="no">Last ned bildet</span><span class="da">Download billedet</span><span class="et">Laadi foto alla</span></a></li>
+<li><a href="https://longshoreforrest.github.io/essays/"><span class="fi">Filosofinen tausta: esseet</span><span class="sv">Filosofisk bakgrund: essäer</span><span class="en">Philosophical background: essays</span><span class="no">Filosofisk bakgrunn: essayer</span><span class="da">Filosofisk baggrund: essays</span><span class="et">Filosoofiline taust: esseed</span></a></li>
 </ul>
 </section>
 
@@ -197,22 +217,22 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
 <p class="fi">Lähetä kysymyksesi väitöskirjasta suoraan Tapiolle. Kysymys menee hänelle heti, ja hän vastaa itse sähköpostilla tai puhelimitse.</p>
 <p class="sv">Skicka din fråga om avhandlingen direkt till Tapio. Frågan når honom genast, och han svarar själv per e-post eller telefon.</p>
 <p class="en">Send your question about the thesis straight to Tapio. It reaches him at once, and he answers himself by email or phone.</p>
-<p class="no">Send spørsmålet ditt om avhandlingen direkte til Tapio. Det når ham med en gang, og han svarer selv på e-post eller telefon.</p>
+<p class="no">Send spørsmålet ditt om avhandlingen direkte til Tapio. Det når ham med en gang, og han svarer selv på e-post eller telefon.</p><p class="da">Send dit spørgsmål om afhandlingen direkte til Tapio. Det når ham med det samme, og han svarer selv på e-mail eller telefon.</p>
 <p class="et">Saada oma küsimus doktoritöö kohta otse Tapiole. See jõuab temani kohe ja ta vastab ise e-posti või telefoni teel.</p>
 <p class="fi note">Suosittelen sähköpostia tai tätä lomaketta. Olen töiden ja muiden asioiden vuoksi kiireinen enkä aina ehdi vastata puhelimeen nopeasti. Kirjallisesti saat vastauksen varmimmin ja yleensä nopeimmin. Tekstiviestinkin voi lähettää, ja yritän toki vastata myös puhelimeen.</p>
 <p class="sv note">Jag rekommenderar e-post eller det här formuläret. Jag har mycket att göra i arbetet och hinner inte alltid svara snabbt i telefon. Skriftligt får du svar säkrast och oftast snabbast. Du kan också skicka sms, och jag försöker förstås svara i telefon också.</p>
 <p class="en note">Email or this form is best. Work keeps me busy and I cannot always answer the phone quickly. You will get an answer most reliably, and usually fastest, in writing. You can also send a text message, and I do try to answer calls too.</p>
-<p class="no note">Jeg anbefaler e-post eller dette skjemaet. Jeg har mye å gjøre på jobben og rekker ikke alltid å svare raskt på telefon. Skriftlig får du svar sikrest og som regel raskest. Du kan også sende SMS, og jeg prøver selvsagt å svare på telefon også.</p>
+<p class="no note">Jeg anbefaler e-post eller dette skjemaet. Jeg har mye å gjøre på jobben og rekker ikke alltid å svare raskt på telefon. Skriftlig får du svar sikrest og som regel raskest. Du kan også sende SMS, og jeg prøver selvsagt å svare på telefon også.</p><p class="da note">Jeg anbefaler e-mail eller denne formular. Jeg har travlt på arbejdet og når ikke altid at svare hurtigt på telefonen. Skriftligt får du svar sikrest og som regel hurtigst. Du kan også sende en sms, og jeg prøver selvfølgelig også at tage telefonen.</p>
 <p class="et note">Soovitan e-posti või seda vormi. Olen tööga hõivatud ega jõua alati kiiresti telefonile vastata. Kirjalikult saad vastuse kõige kindlamalt ja tavaliselt kõige kiiremini. Võid saata ka SMS-i ning püüan muidugi ka telefonile vastata.</p>
 <form id="qform" novalidate>
-<label for="qq"><span class="fi">Kysymys</span><span class="sv">Fråga</span><span class="en">Question</span><span class="no">Spørsmål</span><span class="et">Küsimus</span></label>
+<label for="qq"><span class="fi">Kysymys</span><span class="sv">Fråga</span><span class="en">Question</span><span class="no">Spørsmål</span><span class="da">Spørgsmål</span><span class="et">Küsimus</span></label>
 <textarea id="qq" name="kysymys" rows="4" maxlength="2000" required></textarea>
-<label for="qc"><span class="fi">Sähköposti</span><span class="sv">E-post</span><span class="en">Email</span><span class="no">E-post</span><span class="et">E-post</span></label>
+<label for="qc"><span class="fi">Sähköposti</span><span class="sv">E-post</span><span class="en">Email</span><span class="no">E-post</span><span class="da">E-mail</span><span class="et">E-post</span></label>
 <input id="qc" name="email" type="text" inputmode="email" maxlength="80" autocomplete="email" required>
-<label for="qp"><span class="fi">Puhelinnumero (vapaaehtoinen)</span><span class="sv">Telefonnummer (frivilligt)</span><span class="en">Phone number (optional)</span><span class="no">Telefonnummer (valgfritt)</span><span class="et">Telefoninumber (vabatahtlik)</span></label>
+<label for="qp"><span class="fi">Puhelinnumero (vapaaehtoinen)</span><span class="sv">Telefonnummer (frivilligt)</span><span class="en">Phone number (optional)</span><span class="no">Telefonnummer (valgfritt)</span><span class="da">Telefonnummer (valgfrit)</span><span class="et">Telefoninumber (vabatahtlik)</span></label>
 <input id="qp" name="puhelin" type="text" inputmode="tel" maxlength="30" autocomplete="tel">
 <input type="text" name="sivusto" id="qhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
-<button class="btn" type="submit"><span class="fi">Lähetä kysymys</span><span class="sv">Skicka frågan</span><span class="en">Send question</span><span class="no">Send spørsmålet</span><span class="et">Saada küsimus</span></button>
+<button class="btn" type="submit"><span class="fi">Lähetä kysymys</span><span class="sv">Skicka frågan</span><span class="en">Send question</span><span class="no">Send spørsmålet</span><span class="da">Send spørgsmålet</span><span class="et">Saada küsimus</span></button>
 <p id="qmsg" role="status" aria-live="polite"></p>
 </form>
 </div>
@@ -224,7 +244,7 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
 <script>
 (function(){
   var root=document.documentElement,qs=new URLSearchParams(location.search);
-  var L=['fi','sv','en','no','et'];
+  var L=['fi','sv','en','no','da','et'];
   function setLang(l){
     root.setAttribute('data-lang',l);root.setAttribute('lang',l);
     document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
@@ -257,6 +277,7 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
            sv:['Skriv frågan och din e-postadress.','Tack! Frågan har skickats till Tapio.','Det gick inte att skicka. Jag öppnar e-post så att du kan skicka frågan.'],
            en:['Please write your question and your email address.','Thank you! Your question has been sent to Tapio.','Sending failed. Opening email so you can send the question.'],
            no:['Skriv spørsmålet og e-postadressen din.','Takk! Spørsmålet er sendt til Tapio.','Sendingen mislyktes. Jeg åpner e-post slik at du kan sende spørsmålet.'],
+           da:['Skriv spørgsmålet og din e-mailadresse.','Tak! Spørgsmålet er sendt til Tapio.','Afsendelsen mislykkedes. Jeg åbner e-mail, så du kan sende spørgsmålet.'],
            et:['Kirjuta küsimus ja oma e-posti aadress.','Aitäh! Küsimus on Tapiole saadetud.','Saatmine ebaõnnestus. Avan e-posti, et saaksid küsimuse saata.']}[l];
     var m=document.getElementById('qmsg'),q=f.kysymys.value.trim(),em=f.email.value.trim(),ph=f.puhelin.value.trim(),c=em+(ph?' / puh. '+ph:'');
     if(f.sivusto.value){m.textContent=T[1];f.reset();return;}
