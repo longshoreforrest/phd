@@ -217,7 +217,7 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
 </section>
 
 
-<footer><span class="fi">Tämä sivu on osa Tapio Pitkärannan väitöskirjan julkaisua.</span><span class="en svfb">This page is part of the publication of Tapio Pitkäranta's doctoral thesis.</span></footer>
+<footer><span class="fi">Tämä sivu on osa Tapio Pitkärannan väitöskirjan julkaisua. Sivun käynnit ja tiedotelinkkien avaukset tilastoidaan.</span><span class="en svfb">This page is part of the publication of Tapio Pitkäranta's doctoral thesis. Visits to this page and openings of the press release links are counted.</span></footer>
 </main>
 <script>
 (function(){
@@ -229,12 +229,15 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
     try{localStorage.setItem('press-lang',l)}catch(e){}
     track('lang',l);
   }
-  // My Public Analytics: aggregate counts per source; endpoint filled at publish time
-  var MPA=''; // [My Public Analytics -osoite]
+  // My Public Analytics: käynnit ja linkkien avaukset. src = kohderyhmä, k = lähetyskohtainen tunniste linkissä (ei henkilötietoa).
+  var MPA='https://mypa.longshoreforrest.workers.dev/collect';
   var src=(qs.get('src')||'suora').slice(0,40);
+  var kk=(qs.get('k')||'').replace(/[^a-z0-9]/gi,'').slice(0,16);
+  var oma=false;
+  try{if(qs.get('_mypa_self')==='1')localStorage.setItem('mypa_self','1');else if(qs.get('_mypa_self')==='0')localStorage.removeItem('mypa_self');oma=localStorage.getItem('mypa_self')==='1'}catch(e){}
   function track(ev,val){
     if(!MPA)return;
-    try{navigator.sendBeacon(MPA,JSON.stringify({page:'phd-press',src:src,ev:ev,val:val||'',t:Date.now()}))}catch(e){}
+    try{navigator.sendBeacon(MPA,JSON.stringify({site:'phd-press',path:location.pathname+location.search,event:ev,referrer:document.referrer||'',self:oma,extra:{src:src,k:kk,val:val||''}}))}catch(e){}
   }
   document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
   document.querySelectorAll('details').forEach(function(d,i){d.addEventListener('toggle',function(){if(d.open)track('qa',String(i+1))})});
