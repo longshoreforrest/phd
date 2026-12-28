@@ -207,8 +207,10 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
 <form id="qform" novalidate>
 <label for="qq"><span class="fi">Kysymys</span><span class="sv">Fråga</span><span class="en">Question</span><span class="no">Spørsmål</span><span class="et">Küsimus</span></label>
 <textarea id="qq" name="kysymys" rows="4" maxlength="2000" required></textarea>
-<label for="qc"><span class="fi">Sähköposti tai puhelinnumero</span><span class="sv">E-post eller telefonnummer</span><span class="en">Email or phone number</span><span class="no">E-post eller telefonnummer</span><span class="et">E-post või telefoninumber</span></label>
-<input id="qc" name="yhteys" type="text" maxlength="120" autocomplete="email" required>
+<label for="qc"><span class="fi">Sähköposti</span><span class="sv">E-post</span><span class="en">Email</span><span class="no">E-post</span><span class="et">E-post</span></label>
+<input id="qc" name="email" type="text" inputmode="email" maxlength="80" autocomplete="email" required>
+<label for="qp"><span class="fi">Puhelinnumero (vapaaehtoinen)</span><span class="sv">Telefonnummer (frivilligt)</span><span class="en">Phone number (optional)</span><span class="no">Telefonnummer (valgfritt)</span><span class="et">Telefoninumber (vabatahtlik)</span></label>
+<input id="qp" name="puhelin" type="text" inputmode="tel" maxlength="30" autocomplete="tel">
 <input type="text" name="sivusto" id="qhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
 <button class="btn" type="submit"><span class="fi">Lähetä kysymys</span><span class="sv">Skicka frågan</span><span class="en">Send question</span><span class="no">Send spørsmålet</span><span class="et">Saada küsimus</span></button>
 <p id="qmsg" role="status" aria-live="polite"></p>
@@ -246,23 +248,23 @@ Elulookirjeldus: <a href="https://longshoreforrest.github.io/cv">https://longsho
   if(L.indexOf(s)<0){var n=(navigator.language||'').slice(0,2);if(n==='nb'||n==='nn')n='no';s=L.indexOf(n)>=0?n:'en'}
 
   // Kysymyslomake: lähettää agenttialustalle (Telegram: PhD · Press · Kysymykset). Osoite asetetaan julkaisussa.
-  var FORM_ENDPOINT='https://agents.longshore.fi/phd/press/kysymys';
+  // Kaksi vastaanottajaa: agenttialusta ja Longshore Messages (saapuneen postin aihe). Riittää, että toinen onnistuu.
+  var FORM_ENDPOINTS=['https://longshore-viesti-mcp.longshoreforrest.workers.dev/lomake/phd-press','https://agents.longshore.fi/phd/press/kysymys'];
   var f=document.getElementById('qform');
   if(f){f.addEventListener('submit',function(e){
     e.preventDefault();var l=root.getAttribute('data-lang')||'fi';
-    var T={fi:['Kirjoita kysymys ja sähköposti tai puhelinnumero.','Kiitos! Kysymys on lähetetty Tapiolle.','Lähetys ei onnistunut. Avaan sähköpostin, jolla voit lähettää kysymyksen.'],
-           sv:['Skriv frågan och e-post eller telefonnummer.','Tack! Frågan har skickats till Tapio.','Det gick inte att skicka. Jag öppnar e-post så att du kan skicka frågan.'],
-           en:['Please write your question and an email or phone number.','Thank you! Your question has been sent to Tapio.','Sending failed. Opening email so you can send the question.'],
-           no:['Skriv spørsmålet og e-post eller telefonnummer.','Takk! Spørsmålet er sendt til Tapio.','Sendingen mislyktes. Jeg åpner e-post slik at du kan sende spørsmålet.'],
-           et:['Kirjuta küsimus ja e-post või telefoninumber.','Aitäh! Küsimus on Tapiole saadetud.','Saatmine ebaõnnestus. Avan e-posti, et saaksid küsimuse saata.']}[l];
-    var m=document.getElementById('qmsg'),q=f.kysymys.value.trim(),c=f.yhteys.value.trim();
+    var T={fi:['Kirjoita kysymys ja sähköpostiosoitteesi.','Kiitos! Kysymys on lähetetty Tapiolle.','Lähetys ei onnistunut. Avaan sähköpostin, jolla voit lähettää kysymyksen.'],
+           sv:['Skriv frågan och din e-postadress.','Tack! Frågan har skickats till Tapio.','Det gick inte att skicka. Jag öppnar e-post så att du kan skicka frågan.'],
+           en:['Please write your question and your email address.','Thank you! Your question has been sent to Tapio.','Sending failed. Opening email so you can send the question.'],
+           no:['Skriv spørsmålet og e-postadressen din.','Takk! Spørsmålet er sendt til Tapio.','Sendingen mislyktes. Jeg åpner e-post slik at du kan sende spørsmålet.'],
+           et:['Kirjuta küsimus ja oma e-posti aadress.','Aitäh! Küsimus on Tapiole saadetud.','Saatmine ebaõnnestus. Avan e-posti, et saaksid küsimuse saata.']}[l];
+    var m=document.getElementById('qmsg'),q=f.kysymys.value.trim(),em=f.email.value.trim(),ph=f.puhelin.value.trim(),c=em+(ph?' / puh. '+ph:'');
     if(f.sivusto.value){m.textContent=T[1];f.reset();return;}
-    if(!q||!c){m.textContent=T[0];return;}
+    if(!q||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent=T[0];return;}
     function mail(){m.textContent=T[2];location.href='mailto:tapio.pitkaranta@longshore.fi?subject='+encodeURIComponent('Kysymys väitöskirjasta / Question about the thesis')+'&body='+encodeURIComponent(q+'\n\n'+c);}
-    if(!FORM_ENDPOINT){mail();return;}
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kysymys:q,yhteys:c,kieli:l,lahde:src,sivu:'phd-press'})})
-      .then(function(r){if(!r.ok)throw 0;m.textContent=T[1];f.reset();track('kysymys','ok');})
-      .catch(function(){mail();});
+    var body=JSON.stringify({kysymys:q,yhteys:c,kieli:l,lahde:src,k:kk,sivu:'phd-press'});
+    Promise.all(FORM_ENDPOINTS.map(function(u){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){return r.ok},function(){return false})}))
+      .then(function(t){if(t.indexOf(true)<0){mail();return}m.textContent=T[1];f.reset();track('kysymys','ok');});
   });}
   track('open',s);
   setLang(s);
